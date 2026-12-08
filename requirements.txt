@@ -1,0 +1,5 @@
+# versions the code was tested with (Python 3.11+; tested on 3.13)
+pydantic-ai-slim[openai,anthropic,google,groq,mcp]==2.79.0
+fastmcp==4.2.5
+pyoxigraph==0.5.13
+rdflib==7.6.0

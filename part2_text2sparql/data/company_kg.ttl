@@ -1,0 +1,548 @@
+@prefix ex: <http://example.org/company#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:Alice_Johnson a ex:Employee ;
+    rdfs:label "Alice Johnson" ;
+    ex:basedIn ex:office_Berlin ;
+    ex:hasSkill ex:skill_Docker,
+        ex:skill_Python,
+        ex:skill_SQL ;
+    ex:hireDate "2023-01-15"^^xsd:date ;
+    ex:jobTitle "Senior Software Engineer" ;
+    ex:leads ex:proj_Beacon ;
+    ex:mentors ex:Julia_Schmidt ;
+    ex:reportsTo ex:Carol_White ;
+    ex:salary 120000 ;
+    ex:worksIn ex:dept_Engineering ;
+    ex:worksOn ex:proj_Atlas,
+        ex:proj_Beacon .
+
+ex:Bob_Miller a ex:Employee ;
+    rdfs:label "Bob Miller" ;
+    ex:basedIn ex:office_Munich ;
+    ex:hasSkill ex:skill_Copywriting,
+        ex:skill_SEO ;
+    ex:hireDate "2023-06-01"^^xsd:date ;
+    ex:jobTitle "Marketing Specialist" ;
+    ex:reportsTo ex:Grace_Lee ;
+    ex:salary 85000 ;
+    ex:worksIn ex:dept_Marketing ;
+    ex:worksOn ex:proj_Comet .
+
+ex:Dave_Brown a ex:Employee ;
+    rdfs:label "Dave Brown" ;
+    ex:basedIn ex:office_Munich ;
+    ex:hasSkill ex:skill_CRM,
+        ex:skill_Negotiation ;
+    ex:hireDate "2024-01-10"^^xsd:date ;
+    ex:jobTitle "Account Executive" ;
+    ex:reportsTo ex:Ivan_Petrov ;
+    ex:salary 90000 ;
+    ex:worksIn ex:dept_Sales .
+
+ex:Frank_Wilson a ex:Employee ;
+    rdfs:label "Frank Wilson" ;
+    ex:basedIn ex:office_Berlin ;
+    ex:hasSkill ex:skill_Docker,
+        ex:skill_PyTorch,
+        ex:skill_Python ;
+    ex:hireDate "2022-11-07"^^xsd:date ;
+    ex:jobTitle "Machine Learning Engineer" ;
+    ex:leads ex:proj_Delta ;
+    ex:mentors ex:Nikolai_Sokolov ;
+    ex:reportsTo ex:Carol_White ;
+    ex:salary 128000 ;
+    ex:worksIn ex:dept_Engineering ;
+    ex:worksOn ex:proj_Delta .
+
+ex:Kevin_Nguyen a ex:Employee ;
+    rdfs:label "Kevin Nguyen" ;
+    ex:basedIn ex:office_Berlin ;
+    ex:hasSkill ex:skill_Docker,
+        ex:skill_Kubernetes,
+        ex:skill_Terraform ;
+    ex:hireDate "2022-06-13"^^xsd:date ;
+    ex:jobTitle "DevOps Engineer" ;
+    ex:reportsTo ex:Carol_White ;
+    ex:salary 115000 ;
+    ex:worksIn ex:dept_Engineering ;
+    ex:worksOn ex:proj_Atlas,
+        ex:proj_Beacon .
+
+ex:Olivia_Martin a ex:Employee ;
+    rdfs:label "Olivia Martin" ;
+    ex:basedIn ex:office_Amsterdam ;
+    ex:hasSkill ex:skill_CRM ;
+    ex:hireDate "2024-03-25"^^xsd:date ;
+    ex:jobTitle "Sales Representative" ;
+    ex:reportsTo ex:Ivan_Petrov ;
+    ex:salary 78000 ;
+    ex:worksIn ex:dept_Sales .
+
+ex:Quinn_Taylor a ex:Employee ;
+    rdfs:label "Quinn Taylor" ;
+    ex:basedIn ex:office_Berlin ;
+    ex:hasSkill ex:skill_Recruiting ;
+    ex:hireDate "2025-01-20"^^xsd:date ;
+    ex:jobTitle "Recruiter" ;
+    ex:reportsTo ex:Paul_Fischer ;
+    ex:salary 68000 ;
+    ex:worksIn ex:dept_HR .
+
+ex:basedIn a owl:ObjectProperty ;
+    rdfs:comment "office the employee works from" ;
+    rdfs:domain ex:Employee ;
+    rdfs:range ex:Office .
+
+ex:budget a owl:DatatypeProperty ;
+    rdfs:comment "project budget in EUR" ;
+    rdfs:domain ex:Project ;
+    rdfs:range xsd:integer .
+
+ex:category a owl:DatatypeProperty ;
+    rdfs:comment "'technical', 'business' or 'management'" ;
+    rdfs:domain ex:Skill ;
+    rdfs:range xsd:string .
+
+ex:description a owl:DatatypeProperty ;
+    rdfs:comment "short description of the project" ;
+    rdfs:domain ex:Project ;
+    rdfs:range xsd:string .
+
+ex:hasSkill a owl:ObjectProperty ;
+    rdfs:comment "employee has the skill" ;
+    rdfs:domain ex:Employee ;
+    rdfs:range ex:Skill .
+
+ex:headOf a owl:ObjectProperty ;
+    rdfs:comment "employee is the head of the department" ;
+    rdfs:domain ex:Employee ;
+    rdfs:range ex:Department .
+
+ex:hireDate a owl:DatatypeProperty ;
+    rdfs:comment "date the employee was hired" ;
+    rdfs:domain ex:Employee ;
+    rdfs:range xsd:date .
+
+ex:inCountry a owl:ObjectProperty ;
+    rdfs:comment "country of the city" ;
+    rdfs:domain ex:City ;
+    rdfs:range ex:Country .
+
+ex:jobTitle a owl:DatatypeProperty ;
+    rdfs:comment "job title" ;
+    rdfs:domain ex:Employee ;
+    rdfs:range xsd:string .
+
+ex:leads a owl:ObjectProperty ;
+    rdfs:comment "employee is the project lead (leads implies worksOn)" ;
+    rdfs:domain ex:Employee ;
+    rdfs:range ex:Project .
+
+ex:locatedIn a owl:ObjectProperty ;
+    rdfs:comment "city of the office" ;
+    rdfs:domain ex:Office ;
+    rdfs:range ex:City .
+
+ex:mentors a owl:ObjectProperty ;
+    rdfs:comment "subject mentors the object" ;
+    rdfs:domain ex:Employee ;
+    rdfs:range ex:Employee .
+
+ex:openedIn a owl:DatatypeProperty ;
+    rdfs:comment "year the office was opened" ;
+    rdfs:domain ex:Office ;
+    rdfs:range xsd:gYear .
+
+ex:ownedBy a owl:ObjectProperty ;
+    rdfs:comment "department responsible for the project" ;
+    rdfs:domain ex:Project ;
+    rdfs:range ex:Department .
+
+ex:reportsTo a owl:ObjectProperty ;
+    rdfs:comment "direct line manager of the employee" ;
+    rdfs:domain ex:Employee ;
+    rdfs:range ex:Employee .
+
+ex:requiresSkill a owl:ObjectProperty ;
+    rdfs:comment "skill needed by the project" ;
+    rdfs:domain ex:Project ;
+    rdfs:range ex:Skill .
+
+ex:salary a owl:DatatypeProperty ;
+    rdfs:comment "yearly gross salary in EUR" ;
+    rdfs:domain ex:Employee ;
+    rdfs:range xsd:integer .
+
+ex:startDate a owl:DatatypeProperty ;
+    rdfs:comment "project start date" ;
+    rdfs:domain ex:Project ;
+    rdfs:range xsd:date .
+
+ex:status a owl:DatatypeProperty ;
+    rdfs:comment "'active' or 'completed'" ;
+    rdfs:domain ex:Project ;
+    rdfs:range xsd:string .
+
+ex:worksIn a owl:ObjectProperty ;
+    rdfs:comment "employee belongs to the department" ;
+    rdfs:domain ex:Employee ;
+    rdfs:range ex:Department .
+
+ex:worksOn a owl:ObjectProperty ;
+    rdfs:comment "employee is a member of the project" ;
+    rdfs:domain ex:Employee ;
+    rdfs:range ex:Project .
+
+ex:Amsterdam a ex:City ;
+    rdfs:label "Amsterdam" ;
+    ex:inCountry ex:Netherlands .
+
+ex:Berlin a ex:City ;
+    rdfs:label "Berlin" ;
+    ex:inCountry ex:Germany .
+
+ex:Eve_Davis a ex:Employee ;
+    rdfs:label "Eve Davis" ;
+    ex:basedIn ex:office_Amsterdam ;
+    ex:hasSkill ex:skill_Python,
+        ex:skill_SQL,
+        ex:skill_Spark ;
+    ex:hireDate "2024-07-01"^^xsd:date ;
+    ex:jobTitle "Data Engineer" ;
+    ex:reportsTo ex:Carol_White ;
+    ex:salary 110000 ;
+    ex:worksIn ex:dept_Engineering ;
+    ex:worksOn ex:proj_Beacon,
+        ex:proj_Delta .
+
+ex:Julia_Schmidt a ex:Employee ;
+    rdfs:label "Julia Schmidt" ;
+    ex:basedIn ex:office_Amsterdam ;
+    ex:hasSkill ex:skill_JavaScript,
+        ex:skill_React ;
+    ex:hireDate "2023-09-04"^^xsd:date ;
+    ex:jobTitle "Frontend Developer" ;
+    ex:reportsTo ex:Carol_White ;
+    ex:salary 98000 ;
+    ex:worksIn ex:dept_Engineering ;
+    ex:worksOn ex:proj_Atlas,
+        ex:proj_Comet .
+
+ex:Laura_Rossi a ex:Employee ;
+    rdfs:label "Laura Rossi" ;
+    ex:basedIn ex:office_Amsterdam ;
+    ex:hasSkill ex:skill_PyTorch,
+        ex:skill_Python,
+        ex:skill_Statistics ;
+    ex:hireDate "2023-02-27"^^xsd:date ;
+    ex:jobTitle "Data Scientist" ;
+    ex:reportsTo ex:Maya_Kapoor ;
+    ex:salary 118000 ;
+    ex:worksIn ex:dept_DataScience ;
+    ex:worksOn ex:proj_Delta,
+        ex:proj_Echo .
+
+ex:Munich a ex:City ;
+    rdfs:label "Munich" ;
+    ex:inCountry ex:Germany .
+
+ex:Netherlands a ex:Country ;
+    rdfs:label "Netherlands" .
+
+ex:Nikolai_Sokolov a ex:Employee ;
+    rdfs:label "Nikolai Sokolov" ;
+    ex:basedIn ex:office_Berlin ;
+    ex:hasSkill ex:skill_Analytics,
+        ex:skill_SQL ;
+    ex:hireDate "2024-10-14"^^xsd:date ;
+    ex:jobTitle "Junior Data Analyst" ;
+    ex:reportsTo ex:Maya_Kapoor ;
+    ex:salary 72000 ;
+    ex:worksIn ex:dept_DataScience ;
+    ex:worksOn ex:proj_Echo .
+
+ex:Paul_Fischer a ex:Employee ;
+    rdfs:label "Paul Fischer" ;
+    ex:basedIn ex:office_Munich ;
+    ex:hasSkill ex:skill_Leadership,
+        ex:skill_Recruiting ;
+    ex:headOf ex:dept_HR ;
+    ex:hireDate "2020-11-02"^^xsd:date ;
+    ex:jobTitle "HR Manager" ;
+    ex:reportsTo ex:Henry_Clark ;
+    ex:salary 95000 ;
+    ex:worksIn ex:dept_HR .
+
+ex:Rita_Gomez a ex:Employee ;
+    rdfs:label "Rita Gomez" ;
+    ex:basedIn ex:office_Amsterdam ;
+    ex:hasSkill ex:skill_Copywriting,
+        ex:skill_SEO ;
+    ex:hireDate "2025-05-12"^^xsd:date ;
+    ex:jobTitle "Content Writer" ;
+    ex:reportsTo ex:Grace_Lee ;
+    ex:salary 70000 ;
+    ex:worksIn ex:dept_Marketing ;
+    ex:worksOn ex:proj_Comet .
+
+ex:skill_React a ex:Skill ;
+    rdfs:label "React" ;
+    ex:category "technical" .
+
+ex:skill_Terraform a ex:Skill ;
+    rdfs:label "Terraform" ;
+    ex:category "technical" .
+
+ex:Germany a ex:Country ;
+    rdfs:label "Germany" .
+
+ex:Grace_Lee a ex:Employee ;
+    rdfs:label "Grace Lee" ;
+    ex:basedIn ex:office_Munich ;
+    ex:hasSkill ex:skill_Analytics,
+        ex:skill_Leadership,
+        ex:skill_SEO ;
+    ex:headOf ex:dept_Marketing ;
+    ex:hireDate "2021-04-12"^^xsd:date ;
+    ex:jobTitle "Head of Marketing" ;
+    ex:leads ex:proj_Comet ;
+    ex:mentors ex:Rita_Gomez ;
+    ex:reportsTo ex:Henry_Clark ;
+    ex:salary 125000 ;
+    ex:worksIn ex:dept_Marketing ;
+    ex:worksOn ex:proj_Comet .
+
+ex:Ivan_Petrov a ex:Employee ;
+    rdfs:label "Ivan Petrov" ;
+    ex:basedIn ex:office_Munich ;
+    ex:hasSkill ex:skill_CRM,
+        ex:skill_Leadership,
+        ex:skill_Negotiation ;
+    ex:headOf ex:dept_Sales ;
+    ex:hireDate "2020-02-17"^^xsd:date ;
+    ex:jobTitle "Head of Sales" ;
+    ex:reportsTo ex:Henry_Clark ;
+    ex:salary 130000 ;
+    ex:worksIn ex:dept_Sales .
+
+ex:Maya_Kapoor a ex:Employee ;
+    rdfs:label "Maya Kapoor" ;
+    ex:basedIn ex:office_Amsterdam ;
+    ex:hasSkill ex:skill_Leadership,
+        ex:skill_Python,
+        ex:skill_Statistics ;
+    ex:headOf ex:dept_DataScience ;
+    ex:hireDate "2021-08-30"^^xsd:date ;
+    ex:jobTitle "Head of Data Science" ;
+    ex:leads ex:proj_Echo ;
+    ex:mentors ex:Laura_Rossi ;
+    ex:reportsTo ex:Henry_Clark ;
+    ex:salary 140000 ;
+    ex:worksIn ex:dept_DataScience ;
+    ex:worksOn ex:proj_Echo .
+
+ex:dept_Executive a ex:Department ;
+    rdfs:label "Executive Board" .
+
+ex:skill_JavaScript a ex:Skill ;
+    rdfs:label "JavaScript" ;
+    ex:category "technical" .
+
+ex:skill_Kubernetes a ex:Skill ;
+    rdfs:label "Kubernetes" ;
+    ex:category "technical" .
+
+ex:skill_Recruiting a ex:Skill ;
+    rdfs:label "Recruiting" ;
+    ex:category "management" .
+
+ex:skill_Spark a ex:Skill ;
+    rdfs:label "Spark" ;
+    ex:category "technical" .
+
+ex:Country a owl:Class ;
+    rdfs:label "Country" ;
+    rdfs:comment "A country." .
+
+ex:dept_HR a ex:Department ;
+    rdfs:label "Human Resources" .
+
+ex:skill_Analytics a ex:Skill ;
+    rdfs:label "Analytics" ;
+    ex:category "business" .
+
+ex:skill_CRM a ex:Skill ;
+    rdfs:label "CRM" ;
+    ex:category "business" .
+
+ex:skill_Copywriting a ex:Skill ;
+    rdfs:label "Copywriting" ;
+    ex:category "business" .
+
+ex:skill_Negotiation a ex:Skill ;
+    rdfs:label "Negotiation" ;
+    ex:category "business" .
+
+ex:skill_PyTorch a ex:Skill ;
+    rdfs:label "PyTorch" ;
+    ex:category "technical" .
+
+ex:dept_Sales a ex:Department ;
+    rdfs:label "Sales" .
+
+ex:proj_Beacon a ex:Project ;
+    rdfs:label "Beacon" ;
+    ex:budget 320000 ;
+    ex:description "Company-wide data pipeline platform" ;
+    ex:ownedBy ex:dept_Engineering ;
+    ex:requiresSkill ex:skill_Python,
+        ex:skill_SQL,
+        ex:skill_Spark ;
+    ex:startDate "2023-10-15"^^xsd:date ;
+    ex:status "active" .
+
+ex:proj_Delta a ex:Project ;
+    rdfs:label "Delta" ;
+    ex:budget 280000 ;
+    ex:description "Demand forecasting model" ;
+    ex:ownedBy ex:dept_DataScience ;
+    ex:requiresSkill ex:skill_PyTorch,
+        ex:skill_Python,
+        ex:skill_Statistics ;
+    ex:startDate "2024-05-20"^^xsd:date ;
+    ex:status "active" .
+
+ex:proj_Echo a ex:Project ;
+    rdfs:label "Echo" ;
+    ex:budget 120000 ;
+    ex:description "Customer churn analytics" ;
+    ex:ownedBy ex:dept_DataScience ;
+    ex:requiresSkill ex:skill_Analytics,
+        ex:skill_SQL,
+        ex:skill_Statistics ;
+    ex:startDate "2022-09-01"^^xsd:date ;
+    ex:status "completed" .
+
+ex:skill_Docker a ex:Skill ;
+    rdfs:label "Docker" ;
+    ex:category "technical" .
+
+ex:skill_SEO a ex:Skill ;
+    rdfs:label "SEO" ;
+    ex:category "business" .
+
+ex:skill_Statistics a ex:Skill ;
+    rdfs:label "Statistics" ;
+    ex:category "technical" .
+
+ex:Carol_White a ex:Employee ;
+    rdfs:label "Carol White" ;
+    ex:basedIn ex:office_Berlin ;
+    ex:hasSkill ex:skill_Kubernetes,
+        ex:skill_Leadership,
+        ex:skill_Python ;
+    ex:headOf ex:dept_Engineering ;
+    ex:hireDate "2022-03-20"^^xsd:date ;
+    ex:jobTitle "Engineering Manager" ;
+    ex:leads ex:proj_Atlas ;
+    ex:mentors ex:Eve_Davis ;
+    ex:reportsTo ex:Henry_Clark ;
+    ex:salary 135000 ;
+    ex:worksIn ex:dept_Engineering ;
+    ex:worksOn ex:proj_Atlas .
+
+ex:City a owl:Class ;
+    rdfs:label "City" ;
+    rdfs:comment "A city." .
+
+ex:Henry_Clark a ex:Employee ;
+    rdfs:label "Henry Clark" ;
+    ex:basedIn ex:office_Berlin ;
+    ex:hasSkill ex:skill_Leadership,
+        ex:skill_Negotiation ;
+    ex:headOf ex:dept_Executive ;
+    ex:hireDate "2019-09-01"^^xsd:date ;
+    ex:jobTitle "Chief Executive Officer" ;
+    ex:salary 210000 ;
+    ex:worksIn ex:dept_Executive .
+
+ex:dept_Marketing a ex:Department ;
+    rdfs:label "Marketing" .
+
+ex:office_Munich a ex:Office ;
+    rdfs:label "Munich office" ;
+    ex:locatedIn ex:Munich ;
+    ex:openedIn "2020"^^xsd:gYear .
+
+ex:proj_Atlas a ex:Project ;
+    rdfs:label "Atlas" ;
+    ex:budget 500000 ;
+    ex:description "Rebuild of the customer self-service portal" ;
+    ex:ownedBy ex:dept_Engineering ;
+    ex:requiresSkill ex:skill_Docker,
+        ex:skill_JavaScript,
+        ex:skill_Python ;
+    ex:startDate "2023-03-01"^^xsd:date ;
+    ex:status "active" .
+
+ex:proj_Comet a ex:Project ;
+    rdfs:label "Comet" ;
+    ex:budget 150000 ;
+    ex:description "Brand relaunch campaign" ;
+    ex:ownedBy ex:dept_Marketing ;
+    ex:requiresSkill ex:skill_Copywriting,
+        ex:skill_SEO ;
+    ex:startDate "2024-02-01"^^xsd:date ;
+    ex:status "completed" .
+
+ex:skill_SQL a ex:Skill ;
+    rdfs:label "SQL" ;
+    ex:category "technical" .
+
+ex:Office a owl:Class ;
+    rdfs:label "Office" ;
+    rdfs:comment "A company office." .
+
+ex:dept_DataScience a ex:Department ;
+    rdfs:label "Data Science" .
+
+ex:office_Amsterdam a ex:Office ;
+    rdfs:label "Amsterdam office" ;
+    ex:locatedIn ex:Amsterdam ;
+    ex:openedIn "2021"^^xsd:gYear .
+
+ex:skill_Leadership a ex:Skill ;
+    rdfs:label "Leadership" ;
+    ex:category "management" .
+
+ex:office_Berlin a ex:Office ;
+    rdfs:label "Berlin office" ;
+    ex:locatedIn ex:Berlin ;
+    ex:openedIn "2019"^^xsd:gYear .
+
+ex:Department a owl:Class ;
+    rdfs:label "Department" ;
+    rdfs:comment "An organisational unit of the company." .
+
+ex:dept_Engineering a ex:Department ;
+    rdfs:label "Engineering" .
+
+ex:skill_Python a ex:Skill ;
+    rdfs:label "Python" ;
+    ex:category "technical" .
+
+ex:Project a owl:Class ;
+    rdfs:label "Project" ;
+    rdfs:comment "An internal project carried out by employees." .
+
+ex:Skill a owl:Class ;
+    rdfs:label "Skill" ;
+    rdfs:comment "A competence an employee has or a project requires." .
+
+ex:Employee a owl:Class ;
+    rdfs:label "Employee" ;
+    rdfs:comment "A person employed by the company." .
+
